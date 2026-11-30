@@ -85,8 +85,7 @@ class Snake(GameObject):
 
     def get_head_position(self):
         """Вернуть координаты головы змейки."""
-        head = self.positions[0]
-        return head
+        return self.positions[0]
 
     def move(self):
         """Сдвинуть змейку на одну клетку."""

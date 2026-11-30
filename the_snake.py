@@ -42,8 +42,7 @@ clock = pygame.time.Clock()
 # Тут опишите все классы игры.
 class GameObject:
     """Основные персонажи игры."""
-
-    def __init__(self, position, body_color):
+    def __init__(self, position=[(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)], body_color=None):
         self.position = position
         self.body_color = body_color
 

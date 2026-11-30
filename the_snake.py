@@ -41,16 +41,21 @@ clock = pygame.time.Clock()
 
 # Тут опишите все классы игры.
 class GameObject:
-    """Основные персонажи игры."""
-    def __init__(self, position=[(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)], body_color=None):
+    """Базовый класс для игровых объектов."""
+
+    def __init__(self, position=None, body_color=None):
+        if position is None:
+            position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.position = position
         self.body_color = body_color
 
     def draw(self):
-        pass
+        """Отрисовка персонажей."""
 
 
 class Apple(GameObject):
+    """Персонаж Яблоко."""
+
     def __init__(self):
         super().__init__(self.randomize_position(), APPLE_COLOR)
 
@@ -96,12 +101,13 @@ class Snake(GameObject):
             self.last = None
 
     def update_direction(self):
+        """Применить новое направление движения, если оно задано."""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
     def reset(self):
-        """Обновляет змейку."""
+        """Сбросить змейку в начальное состояние."""
         self.length = 1
         self.positions = [(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)]
         self.next_direction = None
@@ -109,6 +115,7 @@ class Snake(GameObject):
         self.direction = choice([UP, DOWN, RIGHT, LEFT])
 
     def draw(self):
+        """Отрисовать змейку и затереть её последний сегмент."""
         for position in self.positions[:-1]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
@@ -124,21 +131,24 @@ class Snake(GameObject):
 
 
 def handle_keys(game_object):
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-                raise SystemExit
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_UP and game_object.direction != DOWN:
-                    game_object.next_direction = UP
-                elif event.key == pygame.K_DOWN and game_object.direction != UP:
-                    game_object.next_direction = DOWN
-                elif event.key == pygame.K_LEFT and game_object.direction != RIGHT:
-                    game_object.next_direction = LEFT
-                elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
-                    game_object.next_direction = RIGHT
+    """Обработать нажатия клавиш и закрытие окна."""
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            raise SystemExit
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_UP and game_object.direction != DOWN:
+                game_object.next_direction = UP
+            elif event.key == pygame.K_DOWN and game_object.direction != UP:
+                game_object.next_direction = DOWN
+            elif event.key == pygame.K_LEFT and game_object.direction != RIGHT:
+                game_object.next_direction = LEFT
+            elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
+                game_object.next_direction = RIGHT
+
 
 def main():
+    """Запустить основной игровой цикл."""
     # Инициализация PyGame:
     pygame.init()
     # Тут нужно создать экземпляры классов.
@@ -164,4 +174,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-# ./venv/bin/python the_snake.py
